@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Great Barrier Reef Canvas Activity</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; background: #e0f7fa; margin: 20px; }
+    h1 { text-align: center; color: #0077b6; }
+    .text-box { background: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-bottom: 30px; }
+    .question { background: #cbe4f7; padding: 15px; margin: 15px 0; border-radius: 8px; }
+    button { margin-top: 10px; background: #0077b6; color: white; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #005f87; }
+    .feedback { margin-top: 8px; font-weight: bold; }
+    input { margin-top: 5px; padding: 5px; }
+  </style>
+</head>
+<body>
+
+<h1>Great Barrier Reef</h1>
+<div class="text-box">
+  <p>The Great Barrier Reef, located off the coast of Queensland, Australia, is the world’s largest coral reef system. Stretching over 2,300 kilometres, it is home to thousands of species of marine life, including fish, corals, sharks, and turtles. The reef is considered one of the seven natural wonders of the world and is a UNESCO World Heritage Site.</p>
+  <p>Tourism is an important industry for the region, with visitors participating in snorkeling, scuba diving, and boat tours to experience the vibrant underwater ecosystem. Scientists also conduct research to monitor the health of the reef, which faces challenges from climate change, coral bleaching, and pollution.</p>
+  <p>Protecting the reef is a priority, as it provides critical habitat for marine species and supports the livelihoods of local communities. Conservation programs aim to reduce human impact and preserve the reef for future generations.</p>
+</div>
+
+<div class="question">
+  <p><strong>1. Gap-fill:</strong> The Great Barrier Reef is located off the coast of ______, Australia.</p>
+  <input type="text" id="q1"><br>
+  <button onclick="checkQ1()">Check</button>
+  <div id="f1" class="feedback"></div>
+</div>
+
+<div class="question">
+  <p><strong>2. Multiple Choice:</strong> What is the approximate length of the Great Barrier Reef?</p>
+  <input type="radio" name="q2" value="2300"> 2,300 kilometres<br>
+  <input type="radio" name="q2" value="500"> 500 kilometres<br>
+  <input type="radio" name="q2" value="10000"> 10,000 kilometres<br>
+  <button onclick="checkQ2()">Check</button>
+  <div id="f2" class="feedback"></div>
+</div>
+
+<div class="question">
+  <p><strong>3. True or False:</strong></p>
+  <p>a) The reef is a UNESCO World Heritage Site.<br>
+  <input type="radio" name="q3a" value="True"> True
+  <input type="radio" name="q3a" value="False"> False</p>
+  <p>b) The reef only contains fish, no other marine life.<br>
+  <input type="radio" name="q3b" value="True"> True
+  <input type="radio" name="q3b" value="False"> False</p>
+  <button onclick="checkQ3()">Check</button>
+  <div id="f3" class="feedback"></div>
+</div>
+
+<div class="question">
+  <p><strong>4. Vocabulary Matching:</strong> Match the word to its meaning (write the correct letter):</p>
+  <p>A) Coral &nbsp; B) Ecosystem &nbsp; C) Conservation &nbsp; D) Marine</p>
+  <ol>
+    <li>Living organisms in the sea (___)</li>
+    <li>Hard skeleton of certain marine animals (___)</li>
+    <li>Protecting nature and species (___)</li>
+    <li>Community of living organisms and their environment (___)</li>
+  </ol>
+  <input type="text" id="q4"><br>
+  <button onclick="checkQ4()">Check</button>
+  <div id="f4" class="feedback"></div>
+</div>
+
+<div class="question">
+  <p><strong>5. Comprehension Questions:</strong></p>
+  <p>a) Name two activities tourists can do at the reef.<br><input type="text" id="q5a"></p>
+  <p>b) What major threat is the reef facing due to climate change?<br><input type="text" id="q5b"></p>
+  <button onclick="checkQ5()">Check</button>
+  <div id="f5" class="feedback"></div>
+</div>
+
+<div class="question" style="text-align:center;">
+  <button onclick="showScore()">Show My Score</button>
+  <div id="finalScore" class="feedback"></div>
+</div>
+
+<script>
+let score=0;
+let total=0;
+function checkQ1(){
+  total+=1;
+  let ans=document.getElementById('q1').value.trim().toLowerCase();
+  if(ans==='queensland'){
+    document.getElementById('f1').innerHTML='✅ Correct!';
+    score+=1;
+  } else {
+    document.getElementById('f1').innerHTML='❌ Incorrect. The correct answer is Queensland.';
+  }
+}
+function checkQ2(){
+  total+=1;
+  let options=document.getElementsByName('q2');
+  let answer='';
+  for(let i=0;i<options.length;i++){
+    if(options[i].checked) answer=options[i].value;
+  }
+  if(answer==='2300'){
+    document.getElementById('f2').innerHTML='✅ Correct!';
+    score+=1;
+  } else {
+    document.getElementById('f2').innerHTML='❌ Incorrect.';
+  }
+}
+function checkQ3(){
+  total+=2;
+  let a=document.querySelector('input[name="q3a"]:checked');
+  let b=document.querySelector('input[name="q3b"]:checked');
+  if(!a||!b){
+    document.getElementById('f3').innerHTML='Please answer both questions.';
+    total-=2;
+    return;
+  }
+  let c=0;
+  let feedback='';
+  feedback+=(a.value==='True')?'a) ✅ Correct<br>':'a) ❌ Incorrect<br>';
+  feedback+=(b.value==='False')?'b) ✅ Correct':'b) ❌ Incorrect';
+  if(a.value==='True') c+=1;
+  if(b.value==='False') c+=1;
+  score+=c;
+  document.getElementById('f3').innerHTML=feedback;
+}
+function checkQ4(){
+  total+=4;
+  let ans=document.getElementById('q4').value.trim().toUpperCase().replace(/\\s|,/g,'');
+  if(ans==='DMAC'){
+    document.getElementById('f4').innerHTML='✅ Correct!';
+    score+=4;
+  } else {
+    document.getElementById('f4').innerHTML='❌ Incorrect. The correct order is D,M,A,C.';
+  }
+}
+function checkQ5(){
+  total+=2;
+  let a=document.getElementById('q5a').value.trim().toLowerCase();
+  let b=document.getElementById('q5b').value.trim().toLowerCase();
+  let c=0;
+  if(a.includes('snorkeling') || a.includes('scuba') || a.includes('diving') || a.includes('boat')) c+=1;
+  if(b.includes('bleaching') || b.includes('coral bleaching')) c+=1;
+  score+=c;
+  document.getElementById('f5').innerHTML=`You got ${c}/2 correct.`;
+}
+function showScore(){
+  document.getElementById('finalScore').innerHTML=`Your total score is ${score}/${total} points.`;
+}
+</script>
+
+</body>
+</html>
